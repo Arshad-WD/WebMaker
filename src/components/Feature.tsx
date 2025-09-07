@@ -30,6 +30,22 @@ const Feature: React.FC = () => {
           start: 'top 80%',
         },
       });
+      // Card tilt / spotlight
+      document.querySelectorAll('[data-card]').forEach(card => {
+        const c = card as HTMLElement;
+        const spot = document.createElement('span');
+        spot.className = 'pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100';
+        spot.style.background = 'radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 70%)';
+        c.appendChild(spot);
+        c.addEventListener('pointermove', (e) => {
+          const r = c.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          spot.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.18), transparent 70%)`;
+          gsap.to(c, { rotateX: (0.5 - y/100) * 8, rotateY: (x/100 - 0.5) * 12, transformPerspective: 800, duration: 0.6, ease: 'expo.out' });
+        });
+        c.addEventListener('pointerleave', () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'expo.out' }));
+      });
     }, cardsRef);
     return () => ctx.revert();
   }, []);

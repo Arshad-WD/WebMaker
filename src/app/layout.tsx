@@ -6,20 +6,27 @@ import Feature from '../components/Feature';
 import PreviewShowcase from '../components/PreviewShowcase';
 import Hero from '../components/Hero';
 import Footer from '../components/Footer';
+import AnimationProvider from '../components/AnimationProvider';
+import Ambient from '../components/ambient';
+import SplashScreen from '../components/SplashScreen';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     return (
         <html lang="en">
             <body>
-                <div className="relative min-h-screen bg-neutral-950 text-neutral-100">
-                    <CursorGlow />
-                    <Navbar />
-                    <Hero />
-                    <PreviewShowcase />
-                    <Feature />
-                    {children}
-                    <Footer />
-                </div>
+                <AnimationProvider>
+                    <div className="relative min-h-screen bg-neutral-950 text-neutral-100">
+                        <SplashScreen />
+                        <Ambient />
+                        <CursorGlow />
+                        <Navbar />
+                        <Hero />
+                        <PreviewShowcase />
+                        <Feature />
+                        {children}
+                        <Footer />
+                    </div>
+                </AnimationProvider>
             </body>
         </html>
     );
