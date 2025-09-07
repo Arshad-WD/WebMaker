@@ -3,7 +3,11 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 
 /**
- * CursorGlow creates a radial gradient glow that smoothly follows the cursor.
+ * CursorGlow
+ * ---------------------------------------------------------------------------
+ * Creates a trailing radial gradient glow + small dot that lerps towards the
+ * pointer for a smooth, slightly delayed feel. Separated into two absolutely
+ * positioned layers so the glow can blur heavily without affecting pointer.
  */
 const CursorGlow: React.FC = () => {
     const dotRef = useRef<HTMLDivElement | null>(null);
@@ -19,7 +23,7 @@ const CursorGlow: React.FC = () => {
         window.addEventListener('mousemove', handleMove, { passive: true });
 
         const tick = () => {
-            // Lerp for smooth motion - reduced from 0.15 to 0.08 for longer delay
+            // Lerp for smooth motion - 0.08 factor gives longer easing tail.
             pos.current.x += (target.current.x - pos.current.x) * 0.08;
             pos.current.y += (target.current.y - pos.current.y) * 0.08;
             if (dotRef.current) {

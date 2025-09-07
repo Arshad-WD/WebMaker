@@ -3,6 +3,49 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { NAV_LINKS } from '../config/navigation';
 
+/**
+ * Navbar
+ * ---------------------------------------------------------------------------
+ * Responsibilities:
+ *  - Sticky top navigation with brand, links, CTA and mobile drawer.
+ *  - Animated gradient highlight bar that slides under hovered desktop links.
+ *  - Backdrop blur + subtle border appears after minimal scroll.
+ *  - Mobile menu collapses automatically when resizing above md breakpoint.
+ *
+ * Accessibility Notes:
+ *  - Uses <nav aria-label="Main Navigation"> with role="menubar" / role="menuitem" semantics.
+ *  - Hover highlight is purely decorative (aria-hidden) to avoid noise for AT.
+ */
+
+/* ---------------- Types & Constants ---------------- */
+const SCROLL_SHADOW_THRESHOLD = 6; // px before nav gains backdrop styling
+
+/* ---------------- Hooks ---------------- */
+/** Hook encapsulating hover highlight animation logic for desktop nav links. */
+function useHoverHighlight() {
+  const listRef = useRef<HTMLUListElement | null>(null);
+  const highlightRef = useRef<HTMLSpanElement | null>(null);
+
+  const moveTo = (el: HTMLElement | null) => {
+    if (!highlightRef.current || !el || !listRef.current) return;
+    const listRect = listRef.current.getBoundingClientRect();
+    const { left, width } = el.getBoundingClientRect();
+    const x = left - listRect.left;
+    highlightRef.current.style.transform = `translateX(${x}px)`;
+    highlightRef.current.style.width = `${width}px`;
+    highlightRef.current.style.opacity = '1';
+  };
+
+  const reset = () => {
+    if (!highlightRef.current) return;
+    highlightRef.current.style.opacity = '0';
+    // scaleX shrink gives a gentle retreat effect
+    highlightRef.current.style.transform += ' scaleX(0.6)';
+  };
+
+  return { listRef, highlightRef, moveTo, reset } as const;
+}
+
 const Navbar: React.FC = () => {
   // State: mobile menu open + shadow/backdrop after minimal scroll
   const [open, setOpen] = useState(false);
@@ -28,27 +71,8 @@ const Navbar: React.FC = () => {
   const toggle = useCallback(() => setOpen(o => !o), []);
   const close = useCallback(() => setOpen(false), []);
 
-  // Hover highlight for desktop nav links
-  const containerRef = useRef<HTMLUListElement | null>(null);
-  const highlightRef = useRef<HTMLSpanElement | null>(null);
-  const [hovering, setHovering] = useState(false);
-
-  const moveHighlight = (el: HTMLElement | null) => {
-    if (!highlightRef.current || !el) return;
-    const parentRect = containerRef.current?.getBoundingClientRect();
-    const rect = el.getBoundingClientRect();
-    if (!parentRect) return;
-    const x = rect.left - parentRect.left;
-    highlightRef.current.style.transform = `translateX(${x}px)`;
-    highlightRef.current.style.width = `${rect.width}px`;
-  };
-
-  const resetHighlight = () => {
-    if (highlightRef.current) {
-      highlightRef.current.style.opacity = '0';
-      highlightRef.current.style.transform += ' scaleX(0.6)';
-    }
-  };
+  // Hover highlight (desktop only)
+  const { listRef, highlightRef, moveTo, reset } = useHoverHighlight();
 
   return (
     <header
@@ -72,13 +96,10 @@ const Navbar: React.FC = () => {
 
         {/* Desktop Links */}
         <ul
-          ref={containerRef}
+          ref={listRef}
           className="relative hidden md:flex items-center gap-8 text-sm font-medium"
           role="menubar"
-          onMouseLeave={() => {
-            setHovering(false);
-            resetHighlight();
-          }}
+          onMouseLeave={reset}
         >
           {/* Animated highlight bar */}
           <span
@@ -91,13 +112,7 @@ const Navbar: React.FC = () => {
               <a
                 role="menuitem"
                 href={l.href}
-                onMouseEnter={e => {
-                  setHovering(true);
-                  if (highlightRef.current) {
-                    highlightRef.current.style.opacity = '1';
-                  }
-                  moveHighlight(e.currentTarget);
-                }}
+                onMouseEnter={(e) => moveTo(e.currentTarget)}
                 className="relative inline-flex items-center py-1 text-gray-300 transition-colors duration-300 hover:text-white focus-visible:outline-none focus-visible:text-white"
               >
                 <span className="relative z-10">

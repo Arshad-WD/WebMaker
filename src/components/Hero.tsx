@@ -6,6 +6,12 @@ import { GradientText, Button } from './ui/aceternity';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Hero Section
+ * ------------------------------------------------------------
+ * Animated marketing hero introducing the cloning/remix value prop.
+ * Uses GSAP for staggered entrance of badge, heading, copy & CTA buttons.
+ */
 const Hero: React.FC = () => {
   const heroRef = useRef<HTMLDivElement | null>(null);
 

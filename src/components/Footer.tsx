@@ -1,5 +1,13 @@
 "use client";
 import React from 'react';
+/**
+ * Footer
+ * ---------------------------------------------------------------------------
+ * Multi‑column application footer with email capture (non‑functional stub),
+ * product / resource / company link groups and social icons.
+ * Form submit is intentionally prevented; integrate with backend or service
+ * (e.g., Resend / MailerLite) later.
+ */
 
 const year = new Date().getFullYear();
 

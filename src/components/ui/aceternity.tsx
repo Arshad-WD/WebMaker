@@ -1,6 +1,9 @@
 /**
- * Lightweight placeholder primitives inspired by Aceternity UI.
- * These are intentionally minimal so they can be swapped out later.
+ * UI Primitives (Aceternity‑inspired)
+ * ---------------------------------------------------------------------------
+ * Lightweight, minimal components (GradientText, Button, Card) that cover the
+ * surface needs of the landing without locking into a heavy dependency.
+ * Replace or extend with a design system later.
  */
 "use client";
 import React, { ElementType } from 'react';
@@ -23,7 +26,7 @@ export const GradientText: React.FC<PrimitiveProps> = ({ children, className }) 
   </span>
 );
 
-// ------------------------- BUTTON -------------------------
+// ========================= BUTTON =========================
 interface ButtonProps extends PrimitiveProps {
   variant?: 'primary' | 'glass' | 'outline' | 'subtle';
   size?: 'sm' | 'md' | 'lg';
@@ -75,7 +78,7 @@ export const Button: React.FC<ButtonProps> = ({
   );
 };
 
-// ------------------------- CARD (Glassy / Glow) -------------------------
+// ==================== CARD (Glassy / Glow) ====================
 interface CardProps extends PrimitiveProps {
   as?: ElementType;
   interactive?: boolean;
@@ -83,6 +86,7 @@ interface CardProps extends PrimitiveProps {
   tone?: 'indigo' | 'fuchsia' | 'cyan' | 'neutral';
 }
 
+// Tone map: influences subtle overlay gradient tint.
 const toneMap: Record<NonNullable<CardProps['tone']>, string> = {
   indigo: 'from-indigo-400/25 via-indigo-300/10 to-transparent',
   fuchsia: 'from-fuchsia-400/25 via-fuchsia-300/10 to-transparent',

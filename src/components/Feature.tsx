@@ -7,6 +7,12 @@ import { FEATURE_ITEMS } from '../config/features';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Feature Grid
+ * ------------------------------------------------------------
+ * Stagger‑animates feature cards into view with ScrollTrigger.
+ * Data is sourced from FEATURE_ITEMS config for easy edits.
+ */
 const Feature: React.FC = () => {
   const cardsRef = useRef<HTMLDivElement | null>(null);
 

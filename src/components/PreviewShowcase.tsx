@@ -15,21 +15,54 @@ gsap.registerPlugin(ScrollTrigger);
   This is a purely presentational mock (no charts lib) using CSS gradients + svg spark lines.
 */
 
-const sparkPath = "M1 12 C 6 2, 10 22, 15 8 C 18 2, 22 18, 28 6"; // generic bezier
+// Sparkline path (purely decorative). Keeping short path for bundle weight.
+const sparkPath = "M1 12 C 6 2, 10 22, 15 8 C 18 2, 22 18, 28 6";
 
-const metrics = [
+interface Metric { label: string; value: string; delta: string; up: boolean }
+const metrics: Metric[] = [
   { label: 'Total Users', value: '72,350', delta: '+6.9%', up: true },
   { label: 'Sessions', value: '29.4%', delta: '-12.5%', up: false },
   { label: 'Avg. Click Rate', value: '56.8%', delta: '+19.3%', up: true },
   { label: 'Pageviews', value: '92,913', delta: '-12.5%', up: false },
 ];
 
-const integrations = [
+interface Integration { name: string; type: string }
+const integrations: Integration[] = [
   { name: 'Huse', type: 'Users' },
   { name: 'Penta', type: 'Users' },
   { name: 'Border', type: 'Logs' },
   { name: 'Eclipse', type: 'Events' },
 ];
+
+/* ---------------- Sub‑Components ---------------- */
+const MetricCard: React.FC<{ metric: Metric }> = ({ metric }) => (
+  <div className="group relative overflow-hidden rounded-lg border border-amber-500/15 bg-neutral-950/50 p-4 shadow-inner shadow-black/40 ring-1 ring-black/40">
+    <div className="flex items-start justify-between">
+      <div>
+        <p className="text-[11px] uppercase tracking-wide text-neutral-400">{metric.label}</p>
+        <p className="mt-2 text-sm font-semibold text-neutral-200">{metric.value}</p>
+      </div>
+      <span className={`text-[11px] font-medium ${metric.up ? 'text-emerald-400' : 'text-rose-400'}`}>{metric.delta}</span>
+    </div>
+    <svg viewBox="0 0 30 24" className="mt-3 h-10 w-full stroke-amber-400/70" fill="none">
+      <path d={sparkPath} vectorEffect="non-scaling-stroke" strokeWidth={1.4} strokeLinecap="round" className="transition group-hover:stroke-amber-300" />
+    </svg>
+    <div className="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100 bg-[radial-gradient(circle_at_70%_30%,rgba(255,170,60,0.15),transparent_70%)]" />
+  </div>
+);
+
+const IntegrationRow: React.FC<{ integration: Integration }> = ({ integration }) => (
+  <li className="flex items-center justify-between rounded-md border border-white/5 bg-neutral-900/40 px-3 py-2">
+    <div className="flex items-center gap-2">
+      <span className="h-6 w-6 rounded-md bg-gradient-to-br from-neutral-700 to-neutral-800 ring-1 ring-white/10" />
+      <div>
+        <p className="font-medium text-neutral-300">{integration.name}</p>
+        <p className="text-[10px] uppercase tracking-wide text-neutral-500">{integration.type}</p>
+      </div>
+    </div>
+    <button className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[10px] font-medium text-amber-300 shadow-inner shadow-black/40 transition hover:bg-amber-500/20">Launch importer</button>
+  </li>
+);
 
 const PreviewShowcase: React.FC = () => {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -76,21 +109,7 @@ const PreviewShowcase: React.FC = () => {
           <div className="md:col-span-5" data-dashboard-fade>
             <h3 className="mb-5 text-xl font-semibold text-neutral-100">Dashboard</h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {metrics.map(m => (
-                <div key={m.label} className="group relative overflow-hidden rounded-lg border border-amber-500/15 bg-neutral-950/50 p-4 shadow-inner shadow-black/40 ring-1 ring-black/40">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-wide text-neutral-400">{m.label}</p>
-                      <p className="mt-2 text-sm font-semibold text-neutral-200">{m.value}</p>
-                    </div>
-                    <span className={`text-[11px] font-medium ${m.up ? 'text-emerald-400' : 'text-rose-400'}`}>{m.delta}</span>
-                  </div>
-                  <svg viewBox="0 0 30 24" className="mt-3 h-10 w-full stroke-amber-400/70" fill="none">
-                    <path d={sparkPath} vectorEffect="non-scaling-stroke" strokeWidth="1.4" strokeLinecap="round" className="transition group-hover:stroke-amber-300" />
-                  </svg>
-                  <div className="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100 bg-[radial-gradient(circle_at_70%_30%,rgba(255,170,60,0.15),transparent_70%)]" />
-                </div>
-              ))}
+              {metrics.map(m => <MetricCard key={m.label} metric={m} />)}
             </div>
           </div>
 
@@ -98,18 +117,7 @@ const PreviewShowcase: React.FC = () => {
             <div className="h-full rounded-lg border border-amber-500/20 bg-neutral-950/40 p-5 shadow-inner shadow-black/40">
               <h4 className="mb-4 text-sm font-semibold text-neutral-200">Import data into Front Dashboard</h4>
               <ul className="space-y-2 text-xs">
-                {integrations.map(integ => (
-                  <li key={integ.name} className="flex items-center justify-between rounded-md border border-white/5 bg-neutral-900/40 px-3 py-2">
-                    <div className="flex items-center gap-2">
-                      <span className="h-6 w-6 rounded-md bg-gradient-to-br from-neutral-700 to-neutral-800 ring-1 ring-white/10" />
-                      <div>
-                        <p className="font-medium text-neutral-300">{integ.name}</p>
-                        <p className="text-[10px] uppercase tracking-wide text-neutral-500">{integ.type}</p>
-                      </div>
-                    </div>
-                    <button className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[10px] font-medium text-amber-300 shadow-inner shadow-black/40 transition hover:bg-amber-500/20">Launch importer</button>
-                  </li>
-                ))}
+                {integrations.map(integ => <IntegrationRow key={integ.name} integration={integ} />)}
               </ul>
             </div>
           </div>
