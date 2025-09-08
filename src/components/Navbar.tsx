@@ -76,21 +76,21 @@ const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b transition-colors ${
+      className={`sticky top-0 z-50 w-screen border-b transition-colors ${
         scrolled
           ? 'backdrop-blur-md bg-neutral-950/80 border-white/10'
           : 'bg-neutral-950/40 border-transparent'
       }`}
       role="banner"
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:py-4" aria-label="Main Navigation">
+      <nav className="flex w-full items-center justify-between px-4 py-3 md:py-4" aria-label="Main Navigation">
         {/* Brand */}
         <div className="flex items-center gap-2">
           <Link href="/" className="group inline-flex items-center gap-2" onClick={close}>
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-indigo-500 via-purple-500 to-fuchsia-500 text-white font-semibold shadow-sm ring-1 ring-black/5">
-              <span className="text-sm">WM</span>
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-md bg-gradient-to-br from-indigo-500 via-purple-500 to-fuchsia-500 text-white font-semibold shadow-sm ring-1 ring-black/5">
+              <span className="text-sm">ASTA</span>
             </span>
-            <span className="font-semibold text-lg tracking-tight">WebMaker</span>
+            {/* <span className="font-semibold text-lg tracking-tight">WebMaker</span> */}
           </Link>
         </div>
 
@@ -171,11 +171,11 @@ const Navbar: React.FC = () => {
 
       {/* Mobile panel */}
       <div
-        className={`md:hidden origin-top transition-all duration-200 ease-out ${
+        className={`md:hidden absolute left-0 right-0 top-full origin-top transition-transform duration-200 ease-out ${
           open ? 'scale-y-100 opacity-100' : 'pointer-events-none scale-y-75 opacity-0'
         }`}
       >
-        <div className="mx-auto max-w-7xl px-4 pb-4">
+        <div className="w-full px-4 pb-4 relative">
           <ul className="flex flex-col divide-y divide-gray-200 dark:divide-gray-800 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-black/70 backdrop-blur shadow-sm" role="menu">
             {NAV_LINKS.map(l => (
               <li key={l.href} className="first:pt-2 last:pb-2" role="none">

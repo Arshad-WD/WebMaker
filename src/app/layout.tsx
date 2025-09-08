@@ -9,6 +9,8 @@ import Footer from '../components/Footer';
 import AnimationProvider from '../components/AnimationProvider';
 import Ambient from '../components/ambient';
 import SplashScreen from '../components/SplashScreen';
+import FeaturesSection from '@/components/Designs/FeatureSection';
+import IntegrationCards from '@/components/Designs/IntegrationCards';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     return (
@@ -21,7 +23,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                         <CursorGlow />
                         <Navbar />
                         <Hero />
-                        <PreviewShowcase />
+                        <FeaturesSection />
+                        <IntegrationCards />
                         <Feature />
                         {children}
                         <Footer />
